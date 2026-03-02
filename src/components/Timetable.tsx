@@ -17,17 +17,17 @@ export function Timetable({
   parentsMode = false,
 }: TimetableProps) {
   return (
-    <section className="max-w-5xl mx-auto p-4 sm:p-6">
+    <section className="max-w-5xl mx-auto p-4 sm:p-6 print:max-w-full print:p-2">
       {title && (
-        <h2 className="text-2xl sm:text-3xl font-bold text-center mb-6">
+        <h2 className="text-2xl sm:text-3xl font-bold text-center mb-6 print:text-xl print:mb-4">
           {title}
         </h2>
       )}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 print:grid-cols-3 print:gap-2">
         {schedule.map((day) => (
           <article
             key={day.day}
-            className="rounded-xl border border-black/10 bg-white/80 backdrop-blur p-4 shadow-sm"
+            className="rounded-xl border border-black/10 bg-white/80 backdrop-blur print:bg-white print:backdrop-blur-none p-4 print:p-2 shadow-sm"
             aria-label={`${day.day} schedule`}
           >
             <header className="flex items-center justify-between mb-3">
@@ -47,9 +47,8 @@ export function Timetable({
                       <div className="flex-1 min-w-0 space-y-1">
                         <div className="flex items-center gap-2 flex-nowrap overflow-hidden w-full min-w-0">
                           <div
-                            className={`inline-flex items-center gap-2 px-3 py-2 rounded-full text-sm whitespace-nowrap overflow-hidden flex-1 min-w-0 max-w-full ${
-                              lesson.colorClass ?? "bg-gray-100 text-gray-800"
-                            }`}
+                            className={`inline-flex items-center gap-2 px-3 py-2 rounded-full text-sm whitespace-nowrap overflow-hidden flex-1 min-w-0 max-w-full ${lesson.colorClass ?? "bg-gray-100 text-gray-800"
+                              }`}
                           >
                             <span aria-hidden>{lesson.icon ?? "📘"}</span>
                             <span className="font-medium truncate">
